@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-electron/
+out/
+.obsidian/
+docs/
+Project One/
+*.zip
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+*.onnx
+*.onnx.json
+*.wav

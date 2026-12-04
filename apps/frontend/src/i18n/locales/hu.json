@@ -1,0 +1,53 @@
+{
+  "APP": {
+    "TITLE": "Project One",
+    "READY": "A váz életre kelt.",
+    "MINIMIZE": "Minimalizálás",
+    "CLOSE": "Bezárás"
+  },
+  "CHAT": {
+    "NEW_CHAT": "Új beszélgetés",
+    "EMPTY": "Még nincs beszélgetésed. Indíts egy újat!",
+    "UNTITLED": "Névtelen beszélgetés",
+    "BACK": "Vissza",
+    "LOADING": "Betöltés...",
+    "TYPING": "Egy kis türelmet...",
+    "DELETE": "Törlés",
+    "DELETE_CONFIRM": "Biztos abban, hogy törölni szeretné?",
+    "YES": "Igen",
+    "NO": "Nem",
+    "SEND": "Küldés",
+    "INPUT_PLACEHOLDER": "Írj egy üzenetet...",
+    "VOICE_INPUT": "Hangbevitel",
+    "VOICE_INPUT_STOP": "Figyelés leállítása",
+    "RENAME": "Átnevezés",
+    "ACCEPT": "Átnevezés elfogadása"
+  },
+  "ERROR": {
+    "SESSION_NOT_FOUND": "A beszélgetés már nem elérhető.",
+    "NOT_FOUND": "A kért adat nem található.",
+    "VALIDATION_ERROR": "A küldött adat nem megfelelő.",
+    "INTERNAL_ERROR": "A szerver hibába ütközött.",
+    "HTTP_ERROR": "A kérés nem teljesült.",
+    "NETWORK_ERROR": "Nem érem el a szervert. Fut a backend?",
+    "UNKNOWN_ERROR": "Ismeretlen hiba történt.",
+    "DISMISS": "Hiba elrejtése."
+  },
+  "VOICE": {
+    "IDLE": "A hangfigyelés nem aktív",
+    "LISTENING": "Figyelés a beszédre",
+    "RECORDING": "Hallagtás",
+    "PROCESSING": "Feldolgozás",
+    "ANSWERING": "Válasz"
+  },
+  "MODEL": {
+    "LABEL": "Nyelvi modell",
+    "PLACEHOLDER": "Válassz nyelvi modellt...",
+    "OPTION": "{{name}} ({{size}} GB)",
+    "OPTION_SLOW": "{{name}} ({{size}} GB) - lassú lehet",
+    "NONE": "Nincs elérhető nyelvi modell. Ollama fut? Van letöltött modell?",
+    "FOLDER": "A modellek mappájának kiválasztása",
+    "FOLDER_FIRST": "Elősször válaszd ki a modellek mappáját!",
+    "FOLDER_INVALID": "A kiválasztott mappa nem tartalmaz Ollama-modelleket."
+  }
+}

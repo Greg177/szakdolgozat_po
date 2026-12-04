@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #082f37;
+  --color-panel: #0d3f4a;
+  --color-panel-hover: #12515f;
+  --color-edge: #134e5a;
+  --color-accent: #0891b2;
+  --color-accent-hover: #06b6d4;
+  --color-ink: #e6f6fb;
+  --color-ink-muted: #7fb4c2;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-muted) transparent;
+}
+
+.orb {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  --mic: 0;
+  --amp: var(--mic);
+  --orb-tint: var(--color-accent);
+  --orb-floor: 0;
+}
+
+.orb__core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #2f8499, var(--color-surface) 84%);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+  transform: scale(calc(1 + var(--amp) * 0.26));
+  animation: orb-wobble 6s ease-in-out infinite;
+}
+
+.orb__ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--orb-tint);
+  opacity: 0;
+  animation: orb-ripple 2.8s ease-out infinite;
+}
+
+.orb__ripple:nth-child(2) {
+  animation-delay: 0.93s;
+}
+
+.orb__ripple:nth-child(3) {
+  animation-delay: 1.86s;
+}
+
+.orb__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.orb[data-state="recording"] {
+  --orb-tint: #f59e0b;
+  --orb-floor: 0.25;
+}
+
+.orb[data-state="processing"] {
+  --orb-tint: #a78bfa;
+  --orb-floor: 0.28;
+}
+
+.orb[data-state="speaking"] {
+  --orb-tint: #0891b2;
+  --orb-floor: 0.45;
+}
+
+.orb[data-state="idle"] .orb__core {
+  filter: grayscale(0.7) brightness(0.75);
+}
+
+.orb[data-state="processing"],
+.orb[data-state="speaking"] {
+  --amp: 0;
+}
+
+@keyframes orb-wobble {
+  0%, 100% {
+    border-radius:
+      calc(50% - var(--amp) * 6%) calc(50% + var(--amp) * 6%) 50% 50% /
+      50% calc(50% - var(--amp) * 6%) calc(50% + var(--amp) * 6%) 50%;
+  }
+  50% {
+    border-radius:
+      calc(50% + var(--amp) * 6%) calc(50% - var(--amp) * 6%) 50% 50% /
+      50% calc(50% + var(--amp) * 6%) calc(50% - var(--amp) * 6%) 50%;
+  }
+}
+
+@keyframes orb-ripple {
+  0% {
+    transform: scale(1);
+    opacity: calc(var(--amp) * 1.2 + var(--orb-floor));
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 300ms ease-out;
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.animate-typing-dot:nth-child(2) {
+  animation-delay: 0.10s;
+}
+
+.animate-typing-dot:nth-child(3) {
+  animation-delay: 0.25s;
+}
